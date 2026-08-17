@@ -16,7 +16,7 @@ DEFAULT_SETTINGS = {
     "id": "business",
     "brand_name": "SpawnCraft",
     "tagline": "Quality Spawn & Seeds for Better Growth",
-    "logo_url": "",
+    "logo_url": "/spawncraft-logo.png",
     "phone": "", "whatsapp": "", "email": "", "address": "", "gstin": "", "business_hours": "",
     "social": {"facebook": "", "instagram": "", "youtube": "", "twitter": ""},
     "hero_title": "Quality Spawn & Seeds for Better Growth",

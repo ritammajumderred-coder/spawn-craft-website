@@ -37,11 +37,14 @@ export const OrderTimeline = ({ order }) => {
 export const Invoice = ({ order, settings }) => (
   <div className="rounded-xl border border-[#DCD7CB] bg-white p-6 sm:p-8" id="invoice" data-testid="invoice">
     <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#EBE8DF] pb-4">
-      <div>
-        <p className="font-serif text-2xl font-bold text-[#113826]">{settings?.brand_name || "SpawnCraft"}</p>
-        <p className="text-xs text-[#5C615E]">{settings?.tagline}</p>
-        {settings?.address && <p className="mt-1 text-xs text-[#5C615E]">{settings.address}</p>}
-        {settings?.gstin && <p className="text-xs text-[#5C615E]">GSTIN: {settings.gstin}</p>}
+      <div className="flex items-start gap-3">
+        {settings?.logo_url && <img src={imgUrl(settings.logo_url)} alt="" className="h-14 w-14 rounded-full object-contain" />}
+        <div>
+          <p className="font-serif text-2xl font-bold text-[#113826]">{settings?.brand_name || "SpawnCraft"}</p>
+          <p className="text-xs text-[#5C615E]">{settings?.tagline}</p>
+          {settings?.address && <p className="mt-1 text-xs text-[#5C615E]">{settings.address}</p>}
+          {settings?.gstin && <p className="text-xs text-[#5C615E]">GSTIN: {settings.gstin}</p>}
+        </div>
       </div>
       <div className="text-right text-sm">
         <p className="font-bold">INVOICE</p>
