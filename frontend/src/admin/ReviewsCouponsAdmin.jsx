@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { api, apiError, inr } from "../lib/api";
+import { api, apiError, inr, imgUrl } from "../lib/api";
 import { Stars } from "../components/Shared";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -53,6 +53,15 @@ function Reviews() {
             </div>
             {r.title && <p className="mt-1 text-sm font-semibold">{r.title}</p>}
             <p className="mt-1 text-sm text-[#5C615E]">{r.comment}</p>
+            {r.images?.length > 0 && (
+              <div className="mt-2 flex gap-2">
+                {r.images.map((u, i) => (
+                  <a key={i} href={imgUrl(u)} target="_blank" rel="noopener noreferrer">
+                    <img src={imgUrl(u)} alt="Customer upload" className="h-14 w-14 rounded-lg border border-[#DCD7CB] object-cover" />
+                  </a>
+                ))}
+              </div>
+            )}
             <div className="mt-2 flex gap-2">
               <button onClick={() => act(r, { status: "approved" })} data-testid={`approve-review-${r.id}`} className="rounded-full bg-[#113826] px-4 py-1.5 text-xs font-bold text-white">Approve</button>
               <button onClick={() => act(r, { status: "rejected" })} data-testid={`reject-review-${r.id}`} className="rounded-full border border-[#8a2d2d] px-4 py-1.5 text-xs font-bold text-[#8a2d2d]">Reject</button>

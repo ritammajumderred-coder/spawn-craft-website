@@ -3,7 +3,7 @@ import { Upload, Loader2 } from "lucide-react";
 import { api, apiError } from "../lib/api";
 import { toast } from "sonner";
 
-export const ImageUploader = ({ onUploaded, label = "Upload Image", testId = "image-upload" }) => {
+export const ImageUploader = ({ onUploaded, label = "Upload Image", testId = "image-upload", endpoint = "/admin/upload" }) => {
   const inputRef = useRef(null);
   const [busy, setBusy] = useState(false);
 
@@ -15,7 +15,7 @@ export const ImageUploader = ({ onUploaded, label = "Upload Image", testId = "im
       for (const file of files) {
         const fd = new FormData();
         fd.append("file", file);
-        const { data } = await api.post("/admin/upload", fd, { headers: { "Content-Type": "multipart/form-data" } });
+        const { data } = await api.post(endpoint, fd, { headers: { "Content-Type": "multipart/form-data" } });
         onUploaded(data.url, file.name);
       }
       toast.success("Image uploaded");

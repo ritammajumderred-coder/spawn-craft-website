@@ -1,8 +1,9 @@
 import random
 import string
+import uuid
 from datetime import datetime, timezone
-from fastapi import APIRouter, Request, HTTPException, Depends, Response
-from core import db, new_id, now_iso, get_current_user, get_user_optional
+from fastapi import APIRouter, Request, HTTPException, Depends, Response, UploadFile, File
+from core import db, new_id, now_iso, get_current_user, get_user_optional, put_object, APP_NAME
 
 router = APIRouter(prefix="/api", tags=["store"])
 
@@ -129,6 +130,23 @@ async def create_review(request: Request, user=Depends(get_current_user)):
               "status": "pending", "featured": False, "created_at": now_iso()}
     await db.reviews.insert_one(dict(review))
     return {"message": "Review submitted for approval", "review": review}
+
+
+@router.post("/upload/review")
+async def upload_review_image(file: UploadFile = File(...), user=Depends(get_current_user)):
+    ext = (file.filename or "img").split(".")[-1].lower()
+    if ext not in ["jpg", "jpeg", "png", "webp"]:
+        raise HTTPException(400, "Only image files are allowed (jpg, png, webp)")
+    data = await file.read()
+    if len(data) > 5 * 1024 * 1024:
+        raise HTTPException(400, "Image must be under 5MB")
+    path = f"{APP_NAME}/reviews/{uuid.uuid4().hex}.{ext}"
+    mime = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp"}[ext]
+    result = put_object(path, data, mime)
+    await db.files.insert_one({"id": new_id(), "storage_path": result["path"], "original_filename": file.filename,
+                               "content_type": mime, "size": result["size"], "is_deleted": False,
+                               "uploaded_by": user["id"], "created_at": now_iso()})
+    return {"url": f"/api/img/{result['path']}"}
 
 
 @router.post("/coupons/validate")

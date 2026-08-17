@@ -4,6 +4,7 @@ import { Heart, MessageCircle, Minus, Plus, ShoppingCart, ChevronRight } from "l
 import { api, imgUrl, inr, waLink, apiError } from "../lib/api";
 import { Stars, SectionTitle } from "../components/Shared";
 import { ProductCard } from "../components/ProductCard";
+import { ImageUploader } from "../components/ImageUploader";
 import { useStore } from "../context/StoreContext";
 import { useAuth } from "../context/AuthContext";
 import { toast } from "sonner";
@@ -19,7 +20,7 @@ export default function ProductDetail() {
   const [varIdx, setVarIdx] = useState(0);
   const [qty, setQty] = useState(1);
   const [reviews, setReviews] = useState({ reviews: [], breakdown: {}, count: 0 });
-  const [reviewForm, setReviewForm] = useState({ rating: 5, title: "", comment: "" });
+  const [reviewForm, setReviewForm] = useState({ rating: 5, title: "", comment: "", images: [] });
 
   useEffect(() => {
     setNotFound(false); setImgIdx(0); setVarIdx(0); setQty(1);
@@ -59,7 +60,7 @@ export default function ProductDetail() {
     try {
       await api.post("/reviews", { product_id: p.id, ...reviewForm });
       toast.success("Review submitted! It will appear after approval.");
-      setReviewForm({ rating: 5, title: "", comment: "" });
+      setReviewForm({ rating: 5, title: "", comment: "", images: [] });
     } catch (err) { toast.error(apiError(err)); }
   };
 
@@ -203,6 +204,15 @@ export default function ProductDetail() {
                   </div>
                   {r.title && <p className="mt-1 font-semibold">{r.title}</p>}
                   <p className="mt-1 text-sm text-[#5C615E]">{r.comment}</p>
+                  {r.images?.length > 0 && (
+                    <div className="mt-2 flex gap-2" data-testid={`review-photos-${r.id}`}>
+                      {r.images.map((u, i) => (
+                        <a key={i} href={imgUrl(u)} target="_blank" rel="noopener noreferrer">
+                          <img src={imgUrl(u)} alt="Customer photo" className="h-16 w-16 rounded-lg border border-[#DCD7CB] object-cover transition-transform hover:scale-105" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -221,6 +231,24 @@ export default function ProductDetail() {
               data-testid="review-title-input" className="mt-3 w-full rounded-lg border border-[#DCD7CB] px-3 py-2 text-sm outline-none focus:border-[#113826]" />
             <textarea value={reviewForm.comment} onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })} placeholder="Share your experience…" rows={3} required
               data-testid="review-comment-input" className="mt-2 w-full rounded-lg border border-[#DCD7CB] px-3 py-2 text-sm outline-none focus:border-[#113826]" />
+            {user && (
+              <div className="mt-2">
+                <ImageUploader endpoint="/upload/review" testId="review-photo-upload" label="Add Photos (optional)"
+                  onUploaded={(url) => setReviewForm((f) => ({ ...f, images: [...f.images, url].slice(0, 3) }))} />
+                {reviewForm.images.length > 0 && (
+                  <div className="mt-2 flex gap-2">
+                    {reviewForm.images.map((u, i) => (
+                      <div key={i} className="relative">
+                        <img src={imgUrl(u)} alt="" className="h-14 w-14 rounded-lg border border-[#DCD7CB] object-cover" />
+                        <button type="button" onClick={() => setReviewForm((f) => ({ ...f, images: f.images.filter((_, j) => j !== i) }))}
+                          data-testid={`remove-review-photo-${i}`}
+                          className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#8a2d2d] text-[10px] font-bold text-white">×</button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
             <button type="submit" data-testid="review-submit-btn"
               className="mt-3 rounded-full bg-[#113826] px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#1a4d35]">
               {user ? "Submit Review" : "Login to Review"}

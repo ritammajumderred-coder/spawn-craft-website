@@ -37,5 +37,6 @@ Build a complete, professional, scalable e-commerce website for **SpawnCraft** (
 ## Backlog (prioritized)
 - P0: Owner uploads real logo + sets WhatsApp/phone/email/address in Settings; replace demo products
 - P1: Online payments (Razorpay/Stripe) with server-side verification + webhooks; email notifications (order confirmation)
-- P1: Saved addresses at checkout; review photo uploads UI
+- P1: Saved addresses at checkout
+- DONE (June 2026): Photo reviews — customers upload up to 3 photos via POST /api/upload/review (auth-only, 5MB limit), shown in product reviews + admin moderation
 - P2: Abandoned cart recovery, referral/affiliate, sub-admin roles (product/order/content managers), subcategory tree UI, structured data (JSON-LD), Meta Pixel/GA script injection from settings
