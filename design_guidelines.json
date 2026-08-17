@@ -1,0 +1,107 @@
+{
+  "theme": "light",
+  "typography": {
+    "fonts": {
+      "headings": "Cormorant Garamond, serif",
+      "body": "Manrope, sans-serif"
+    },
+    "hierarchy": {
+      "H1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter leading-none font-medium",
+      "H2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight",
+      "H3": "text-xl sm:text-2xl tracking-tight",
+      "body": "text-base leading-relaxed"
+    },
+    "guidelines": "Use Cormorant Garamond for headings to convey a natural, premium, and trustworthy agricultural feel. Use Manrope for high-legibility body text. Do not use generic fonts like Inter for headings."
+  },
+  "colors": {
+    "palette": {
+      "background": "#F5F2EA",
+      "foreground": "#0F1A15",
+      "primary": "#113826",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#4A3728",
+      "secondary_foreground": "#FFFFFF",
+      "muted": "#EBE8DF",
+      "muted_foreground": "#5C615E",
+      "card": "#FFFFFF",
+      "card_foreground": "#0F1A15",
+      "border": "#DCD7CB",
+      "input": "#DCD7CB",
+      "ring": "#113826"
+    },
+    "guidelines": "Strictly stick to the brand palette: Deep green, Earthy brown, Cream/off-white, White. Do not introduce unrelated bright colors like blue, purple, or neon. Maintain an Organic & Earthy archetype."
+  },
+  "visual_enhancers": {
+    "shadows": "Subtle, ambient shadows with brown/green tints instead of pure black (e.g., shadow-[0_4px_20px_rgba(17,56,38,0.08)]).",
+    "borders": "1px solid border using the custom border color. Soft radii (max 8px) or completely sharp edges for a modern editorial look.",
+    "surfaces": "Use glassmorphism (backdrop-blur-xl bg-[#F5F2EA]/80) for sticky headers. DO NOT use completely transparent backgrounds for overlays or navbars."
+  },
+  "grids_and_layouts": {
+    "storefront": "Mode A (Tetris Grid): Asymmetrical Bento Grid for categories, featured products, and knowledge center. Generous spacing (p-8 to p-16).",
+    "dashboard": "Mode B (High Density): Tight spacing (gap-4, p-4). Sharp edges or max 8px radius. Maximize data visibility and function.",
+    "guidelines": "Do not center-align paragraphs. Use left-alignment for dense content. Never fill 100% of marketing grids perfectly; use asymmetry."
+  },
+  "motion": {
+    "general": "Subtle animations only. Fade-in for images, slow organic reveal for text.",
+    "hover": "Slight lift (-translate-y-1) for product cards, background darken for primary buttons. ALWAYS explicitly set text color on hover.",
+    "transitions": "Use specific transition properties (e.g., transition-colors, transition-transform). NEVER use 'transition: all'."
+  },
+  "accessibility": {
+    "contrast": "Ensure text over images has sufficient contrast (minimum 4.5:1) using semi-transparent overlays (bg-black/30 or gradient) or text-shadows.",
+    "testing": "All interactive elements and informational components MUST include a 'data-testid' attribute in kebab-case (e.g., data-testid='add-to-cart-btn')."
+  },
+  "media_and_images": {
+    "hero_overlay": "Maximum overlay opacity bg-black/40. If using text over an image, prefer a gradient overlay to preserve the image.",
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1550824730-05ededc35e7a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzV8MHwxfHNlYXJjaHwxfHxtdXNocm9vbSUyMGZhcm1pbmclMjBjdWx0aXZhdGlvbnxlbnwwfHx8fDE3ODY5ODgwMDJ8MA&ixlib=rb-4.1.0&q=85",
+        "category": "Hero / Mushroom Spawn Category",
+        "description": "White mushroom bloom during daytime close-up photo - Perfect for main spawn category or hero section."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1621455799534-deab8a1c1d89?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzV8MHwxfHNlYXJjaHwyfHxtdXNocm9vbSUyMGZhcm1pbmclMjBjdWx0aXZhdGlvbnxlbnwwfHx8fDE3ODY5ODgwMDJ8MA&ixlib=rb-4.1.0&q=85",
+        "category": "Product / Cultivation Guides",
+        "description": "Brown mushrooms in close up photography - Ideal for product thumbnails or knowledge center."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1597362925123-77861d3fbac7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwxfHx2ZWdldGFibGUlMjBzZWVkcyUyMGFncmljdWx0dXJlfGVufDB8fHx8MTc4Njk4ODAwMnww&ixlib=rb-4.1.0&q=85",
+        "category": "Vegetable Seeds Category",
+        "description": "A pile of different types of vegetables on a white surface - Great for the seeds catalogue banner."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwzfHx2ZWdldGFibGUlMjBzZWVkcyUyMGFncmljdWx0dXJlfGVufDB8fHx8MTc4Njk4ODAwMnww&ixlib=rb-4.1.0&q=85",
+        "category": "Agricultural Supplies / General",
+        "description": "Variety of fresh vegetables - Suitable for about us or quality assurance section."
+      }
+    ]
+  },
+  "components": {
+    "buttons": "Pill-shaped or slightly rounded. Primary actions in Deep Green (#113826) with White text. Hover states to be a lighter green/brown hue.",
+    "cards": "Flat background, 1px border (#DCD7CB), no shadow by default. Hover adds subtle organic shadow.",
+    "navigation": "Sticky navigation, bg-[#F5F2EA]/80 with backdrop-blur-xl. MUST NOT be completely transparent.",
+    "forms": "Use Shadcn components heavily customized. Muted borders, sharp or slight rounded corners."
+  },
+  "instructions_to_main_agent": [
+    "Inject the custom color palette into index.css / tailwind.config.js to override default Shadcn variables.",
+    "Import Cormorant Garamond and Manrope fonts from Google Fonts in index.css.",
+    "Do not use generic blue/purple SaaS colors. Stick strictly to the defined organic/earthy palette.",
+    "Never apply 'transition: all'. Explicitly state transitions (e.g., transition-colors).",
+    "Avoid the standard Vercel/Stripe tech look. Give it an earthy, premium, natural feel suitable for agriculture.",
+    "Include 'data-testid' attributes on all key interactive elements (buttons, inputs, links).",
+    "Build a separate admin dashboard layout with high density grids. Use Lucide-react for icons.",
+    "Ensure the hero section on the homepage has high-quality agricultural imagery with an appropriate dark overlay for text readability.",
+    "The UI must not look cartoonish, cheap, or overly colorful."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic outputs. Avoid 'AI slop' aesthetic.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "DO NOT apply universal transitions (transition: all).",
+    "DO NOT center align the app container (.App { text-align: center; } is banned).",
+    "Always use modern button styles like pill-shaped or sharp buttons with specific interaction animations.",
+    "NEVER use AI assistant emojis for icons.",
+    "Every interaction needs micro-animations (hover, focus, subtle entrance).",
+    "Use 2-3x more spacing than typical for marketing pages (p-8 to p-16).",
+    "Never use placeholder text for missing images; use the provided image URLs.",
+    "Use Sonner for toasts."
+  ]
+}

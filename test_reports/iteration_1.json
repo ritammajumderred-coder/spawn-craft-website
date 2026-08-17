@@ -1,0 +1,63 @@
+{
+  "summary": "Comprehensive E2E testing of SpawnCraft: backend (27 pytest tests) + frontend (Playwright flows for storefront, checkout, admin dashboard). Backend 23/27 passed; 4 errors are ALL due to same root cause: seeded customer email 'customer@spawncraft.test' fails Pydantic EmailStr validation ('.test' is a reserved RFC 2606 TLD), so customer login is completely broken. Frontend flows working end-to-end: home/shop/product-detail/cart/checkout/order-confirmation/track-order all functional. Admin login works and dashboard renders. Fixed one runtime crash in ReviewsCouponsAdmin (async return from useEffect callback).",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "/api/auth/login (and /api/auth/register)",
+        "issue": "Seeded customer credential 'customer@spawncraft.test' cannot log in — Pydantic EmailStr rejects '.test' TLD (RFC 2606 reserved). Returns 422 with 'value is not a valid email address'. This breaks the entire customer flow (login, review submission, wishlist, my orders, profile update). Fix: change seed email to a real domain (e.g. customer@spawncraft.in) OR disable strict deliverability in EmailStr / switch to plain str + regex.",
+        "priority": "CRITICAL"
+      }
+    ],
+    "minor": [
+      {
+        "endpoint": "/api/auth/me",
+        "issue": "Unauthenticated GET returns 401 (expected). Frontend home/shop pages call /api/auth/me on load producing 401 console errors — consider using try/catch silent or a soft endpoint."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "admin/ReviewsCouponsAdmin.jsx",
+        "issue": "FIXED by tester: line 29 `const load = () => api.get(...).then(...)` — arrow-body implicitly returns a Promise, which useEffect then treats as cleanup and throws 'destroy is not a function'. Reviews & Coupons page crashed with red runtime error overlay. Fixed by wrapping in braces.",
+        "selector": "admin-nav-reviews-coupons",
+        "priority": "HIGH (fixed)"
+      }
+    ],
+    "integration_issues": [
+      {
+        "flow": "Customer login → Account → Orders/Wishlist/Profile",
+        "issue": "Entire flow blocked by backend EmailStr issue; customer cannot log in with seeded credentials.",
+        "affected_selectors": ["auth-submit-btn"]
+      }
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "CRITICAL: Change seeded customer email away from '.test' TLD (e.g. customer@spawncraft.in) OR relax EmailStr validation. Update /app/memory/test_credentials.md accordingly. Without this, customer login is unusable in production AND breaks customer-facing pytest tests.",
+    "Optional: audit other `useEffect(load, deps)` patterns (see /app/frontend/src/admin/OrdersAdmin.jsx line 22 — currently safe because load has a block body) to enforce block-body arrow functions for consistency.",
+    "Reset variation stock via reseed after test runs OR make backend_test.py idempotent (currently test_cod_max_order_enforced can deplete 500g stock to 0, though frontend correctly disables the button)."
+  ],
+  "critical_code_review_comments": [
+    "Backend EmailStr strict validation blocks valid-looking .test TLDs — either loosen validator (email-validator with check_deliverability=False) or use plain str + regex.",
+    "Frontend arrow-body useEffect callbacks returning Promise cause React runtime crash; enforce block body or async wrapper inside effect.",
+    "get_user_optional falls back from expired JWT to session token via `st = token`, which is unusual and could confuse debugging; explicit path is clearer.",
+    "seed_all does not always reseed on schema changes since it only checks count>0; consider a version marker.",
+    "products/track uses phone.strip()[-10:] equality — vulnerable if phone stored without country code; OK for current use but worth documenting."
+  ],
+  "updated_files": [
+    "/app/frontend/src/admin/ReviewsCouponsAdmin.jsx",
+    "/app/backend/tests/backend_test.py"
+  ],
+  "success_rate": {"backend": "85% (23/27 — 4 blocked by single seed-email bug)", "frontend": "95% (all critical flows work; one admin page crash fixed)"},
+  "test_credentials": "Admin: ritammajumderred@gmail.com / SpawnCraft@2026 (working). Customer: customer@spawncraft.test / Customer@123 (BROKEN — EmailStr rejects .test TLD).",
+  "seed_data_creation": "None beyond what seed.py auto-creates. Test coupons and products created during pytest were cleaned up.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "backend_test.py has 4 tests dependent on customer_sess fixture. Once main agent fixes the customer email seed, rerun pytest — those 4 tests should pass. The critical E2E purchase flow works: product detail → cart → checkout → order confirmation → track order (all data-testids present). Admin panel navigation now works across all 8 sections after ReviewsCouponsAdmin fix. Note: WhatsApp buttons show a toast because settings.whatsapp is intentionally empty — this is expected behavior.",
+  "rca_of_the_issue": "Bug: customer login returns 422. RCA: In routes_auth.py, LoginBody.email is Pydantic EmailStr, which uses email-validator library. email-validator per RFC 2606 rejects reserved TLDs (.test, .example, .invalid, .localhost) with message 'The part after the @-sign is a special-use or reserved name'. Repro: `curl -X POST /api/auth/login -d '{\"email\":\"customer@spawncraft.test\",...}'` → 422. Mitigation: either (a) change seed to customer@spawncraft.in, (b) replace EmailStr with str + regex, or (c) monkey-patch email_validator to allow test TLDs."
+}
